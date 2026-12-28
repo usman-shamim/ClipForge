@@ -1,6 +1,6 @@
 # Editing guide — design for the seven skill files
 
-The coordinator runs only after complete coverage. It selects relevant skills, combines suggestions, flags conflicts and routes to review. No skill approves its own work. Each future SKILL.md includes trigger, inputs, output, ordered procedure, approved preset list, example and QC. The V1 preset catalog and branding defaults in `templates/*.json` are approved; values live only in versioned JSON.
+The coordinator runs only after complete coverage. It selects relevant skills, combines suggestions, flags conflicts and routes to review. No skill approves its own work. Each SKILL.md includes trigger, inputs, output, ordered procedure, approved preset list, example and QC. The V1 preset catalog and branding defaults in `templates/*.json` are approved; values live only in versioned JSON.
 
 ## Shared decision format
 Input: one relevant evidence slice plus its neighboring context, protection flags, applicable preset IDs and optional asset IDs. Output: a JSON array of proposals; return [] when uncertain. Each example below is shorthand for action, evidence_id, preset and optional asset_id. For example `[{"action":"place","evidence_id":"speech08","preset":"full-frame","asset_id":"asset02"}]`. Example IDs are fictional and valid only in a fixture containing them. Reject extra fields. No raw times, paths, shell syntax or custom effects.
@@ -9,7 +9,7 @@ Input: one relevant evidence slice plus its neighboring context, protection flag
 Use for silence, false starts, stutters or repeated takes. Read aligned words, candidate intervals, pauses and protected regions. Compare adjacent phrases → retain the complete intended take → propose only a precomputed safe interval. Example: `remove / cut03 / natural-clean`. Listen before and after; keep breaths, emphasis, uncertain syllables and covered B-roll. Never reconstruct speech.
 
 ## captions — make speech readable
-Use aligned speech and corrected display text. Group by phrase → select the highlighted word from aligned IDs → apply brand style. Example: `caption / phrase02 / brand-highlight`. Check safe zones, contrast, wrapping, spelling and active-word sync. Fall back to phrase highlighting when word alignment is unreliable; corrections that change alignment need review.
+See the [caption skill](../../.agents/skills/captions/SKILL.md) for English caption styles, timing and checks.
 
 ## b-roll — illustrate without replacing narration
 Use supplied asset inventory and topic evidence. Match meaning → verify usable length and framing → overlay only video. Example: `place / speech08 / full-frame / asset02`. Preserve narration and existing cutaways. Reject missing, short or unapproved assets rather than stretching or looping them.
