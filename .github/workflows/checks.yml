@@ -1,0 +1,63 @@
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Check local Markdown links
+        run: |
+          python - <<'PY'
+          import re
+          import subprocess
+          from pathlib import Path
+          from urllib.parse import unquote, urlsplit
+
+          files = subprocess.check_output(['git', 'ls-files', '-z', '--', '*.md']).decode().split('\0')
+          checked = 0
+          errors = []
+          for name in filter(None, files):
+              path = Path(name)
+              for target in re.findall(r'\]\(([^\s)]+)', path.read_text(encoding='utf-8')):
+                  url = urlsplit(target.strip('<>'))
+                  if url.scheme or url.netloc or not url.path:
+                      continue
+                  checked += 1
+                  if not (path.parent / unquote(url.path)).exists():
+                      errors.append(f'{path}: missing {target}')
+          print(f'Checked {checked} local Markdown links')
+          if not checked or errors:
+              raise SystemExit('\n'.join(errors) or 'No local links found')
+          PY
+      - name: Install test dependencies
+        if: ${{ hashFiles('tests/test_*.py') != '' }}
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fontconfig fonts-dejavu-core
+          if [ -f requirements.txt ]; then python -m pip install -r requirements.txt; fi
+      - name: Run Python tests
+        if: ${{ hashFiles('tests/test_*.py') != '' }}
+        run: |
+          python - <<'PY'
+          import sys
+          import unittest
+
+          suite = unittest.defaultTestLoader.discover('tests')
+          count = suite.countTestCases()
+          if not count:
+              sys.exit('No tests discovered; product validation did not run')
+          print(f'Discovered {count} tests', flush=True)
+          result = unittest.TextTestRunner(verbosity=2).run(suite)
+          sys.exit(not result.wasSuccessful())
+          PY
