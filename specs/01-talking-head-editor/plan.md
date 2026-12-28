@@ -8,7 +8,7 @@ One Pi session routes seven skills; no resident worker per effect. Python owns s
 Development split after approval: integration owner coordinates evidence, review and export work. A second mate can review skill consistency once provisioned; no second mate or workers are required at playback time.
 
 ## 2. Files
-All paths below are planned, not installed.
+The skills, preset templates and synthetic preset tests exist; the editor and other components below remain planned.
 
 | File | New or changed | What it does |
 |---|---|---|

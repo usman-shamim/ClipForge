@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "presets": {
+    "natural-voice": {
+      "target_lufs": -16,
+      "true_peak_max_dbfs": -1
+    },
+    "neutral-color": {
+      "exposure_stops_min": -0.5,
+      "exposure_stops_max": 0.5
+    }
+  }
+}

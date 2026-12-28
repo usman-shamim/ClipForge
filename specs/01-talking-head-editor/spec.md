@@ -44,7 +44,7 @@ V1 excludes advanced motion, additional style packs and Kdenlive interchange (V2
 ## 7. Questions and client answers
 | Question | Client's answer |
 |---|---|
-| Which recording, graphic and brand defaults? | Pending; use supplied media only. |
+| Which recording, graphic and brand defaults? | Recording and graphic pending; use supplied media only. V1 preset catalog and branding defaults in `templates/*.json` are approved. |
 | Remote disclosure? | Ask separately for the exact payload; no standing permission. |
 | Final approval? | Terminal; browser review retained. |
 

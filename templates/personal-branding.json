@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "defaults": {
+    "default_caption_preset": "white-outline",
+    "language": "en",
+    "font_family": "sans-serif",
+    "text_color": "#FFFFFF",
+    "outline_color": "#000000",
+    "safe_area_percent": {
+      "left": 10,
+      "right": 10,
+      "top": 10,
+      "bottom": 10
+    }
+  }
+}

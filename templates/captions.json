@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "presets": {
+    "clean-white": {
+      "text_color": "#FFFFFF",
+      "outline_width_px": 0
+    },
+    "white-outline": {
+      "text_color": "#FFFFFF",
+      "outline_color": "#000000",
+      "outline_width_px": 3
+    }
+  }
+}

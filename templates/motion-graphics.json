@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "presets": {
+    "minimal-title": {
+      "kind": "title"
+    },
+    "minimal-callout": {
+      "kind": "callout"
+    },
+    "subtle-zoom": {
+      "kind": "zoom",
+      "scale": 1.05,
+      "scale_min": 1.0,
+      "scale_max": 1.1
+    },
+    "soft-fade": {
+      "kind": "fade",
+      "duration_ms": 200
+    }
+  }
+}
