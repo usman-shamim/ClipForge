@@ -24,4 +24,4 @@ Load `templates/motion-graphics.json` and use only these IDs: minimal-title, min
 For a fixture containing these IDs: `[{"action":"callout","evidence_id":"phrase05","preset":"minimal-callout","asset_id":"logo01"}]`
 
 ## QC
-Check the fixture asset exists, the graphic is not clipped, faces and captions remain visible, and transforms do not conflict.
+Check each proposal's asset, if present, exists in the supplied inventory; check the graphic is not clipped, faces and captions remain visible, and transforms do not conflict.

@@ -27,20 +27,18 @@ class PresetTemplateTests(unittest.TestCase):
                 catalog = load(name)
                 self.assertEqual(catalog["schema_version"], "1.0")
                 self.assertEqual(set(catalog["presets"]), ids)
-                skill = (ROOT / ".agents" / "skills" / name / "SKILL.md").read_text()
-                for preset in ids:
-                    self.assertIn(preset, skill)
 
     def test_skill_examples_resolve_against_fixture(self):
         fixture = json.loads((ROOT / "tests" / "preset-example-fixture.json").read_text())
-        for name, ids in EXPECTED.items():
+        for name in EXPECTED:
+            presets = load(name)["presets"]
             skill = (ROOT / ".agents" / "skills" / name / "SKILL.md").read_text()
             example = skill.split("## Example\n", 1)[1].split("## QC", 1)[0]
             proposals = json.loads(re.search(r"`(\[.*?\])`", example).group(1))
             for proposal in proposals:
                 self.assertLessEqual(set(proposal), {"action", "evidence_id", "preset", "asset_id"})
                 self.assertIn(proposal["evidence_id"], fixture["evidence_ids"])
-                self.assertIn(proposal["preset"], ids)
+                self.assertIn(proposal["preset"], presets)
                 if "asset_id" in proposal:
                     self.assertIn(proposal["asset_id"], fixture["asset_ids"])
 

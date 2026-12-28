@@ -24,4 +24,4 @@ Load `templates/b-roll.json` and use only these IDs: full-frame. Pin the resolve
 For a fixture containing these IDs: `[{"action":"place","evidence_id":"speech08","preset":"full-frame","asset_id":"asset02"}]`
 
 ## QC
-Check that asset02 exists in the fixture, fits the interval, does not obscure protected content and leaves narration intact.
+Check that each proposal's asset exists in the supplied inventory, fits the interval, does not obscure protected content and leaves narration intact.
