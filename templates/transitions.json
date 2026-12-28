@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "presets": {
+    "clean-cut": {
+      "kind": "cut",
+      "duration_ms": 0
+    },
+    "fade-to-black": {
+      "kind": "fade-to-black",
+      "duration_ms": 200,
+      "duration_max_ms": 500,
+      "preserve_duration": true
+    }
+  }
+}
